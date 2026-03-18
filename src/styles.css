@@ -1,0 +1,30 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #f4f6f8;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.app-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+mat-sidenav-container {
+  height: 64px;
+}
+
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 16px;
+  }
+}

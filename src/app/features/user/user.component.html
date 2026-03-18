@@ -1,0 +1,51 @@
+<div class="user-container">
+
+  <mat-card class="profile-card" *ngIf="user$ | async as user">
+    <mat-card-title>Perfil del Usuario</mat-card-title>
+
+    <mat-card-content>
+      <p><strong>Nombre:</strong> {{ user.name }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Teléfono:</strong> {{ user.phone }}</p>
+    </mat-card-content>
+
+  </mat-card>
+
+  <mat-card class="balance-card">
+    <mat-card-title>Saldo Disponible</mat-card-title>
+
+    <mat-card-content>
+      <h2>{{ balance$ | async | currency:'COP' }}</h2>
+    </mat-card-content>
+  </mat-card>
+
+  
+  <h2>Fondos Inscritos</h2>
+
+  <div class="funds-list" *ngIf="investedFunds$ | async as invested">
+
+    <mat-card class="fund-card" *ngFor="let inv of invested">
+      
+      
+ <mat-card-title>
+      {{ inv.name }}
+    </mat-card-title>
+
+
+
+      <mat-card-content>
+        <p>Monto invertido: {{ inv.amount | currency:'COP' }}</p>
+        <p>Fecha: {{ inv.date | date }}</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button color="warn" (click)="cancel(inv.fundId)">
+          Cancelar Suscripción
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+  </div>
+
+
+</div>

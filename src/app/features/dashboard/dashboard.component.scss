@@ -1,0 +1,52 @@
+.dashboard-container {
+  display: grid;
+  gap: 24px;
+  padding: 24px;
+
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: stretch;
+}
+
+.item-card {
+  padding: 16px;
+  overflow: hidden;
+}
+
+.item-card h2,
+.item-card h3 {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.balance h2 {
+  font-size: 2rem;
+  color: #2e7d32;
+  margin: 0;
+}
+
+.tx-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+  
+  span {
+    overflow-wrap: anywhere;
+  }
+}
+
+.amount {
+  font-weight: bold;
+  color: #424242;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 700px) {
+  .wide {
+    grid-column: span 1;
+  }
+}

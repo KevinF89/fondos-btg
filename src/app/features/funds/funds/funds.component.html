@@ -1,0 +1,25 @@
+<div class="funds-container">
+  <h1>Fondos Disponibles</h1>
+
+  <div class="funds-list" *ngIf="funds$ | async as funds">
+
+    <mat-card class="fund-card" *ngFor="let fund of funds">
+      <mat-card-title>{{ fund.name }}</mat-card-title>
+
+      <mat-card-content>
+        <p>Monto mínimo: {{ fund.minAmount | currency:'COP' }}</p>
+        <p>Categoría: {{ fund.category }}</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button 
+          mat-raised-button 
+          color="primary"
+          (click)="openSubscribeDialog(fund)">
+          Suscribirse
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+  </div>
+</div>

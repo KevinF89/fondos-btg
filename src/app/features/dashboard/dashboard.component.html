@@ -1,0 +1,42 @@
+<div class="dashboard-container">
+
+  <mat-card class="item-card balance">
+    <mat-card-title>Saldo Disponible</mat-card-title>
+    <mat-card-content>
+      <h2>{{ balance$ | async | currency:'COP' }}</h2>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="item-card">
+    <mat-card-title>Fondos Disponibles</mat-card-title>
+    <mat-card-content>
+      <h3>{{ (funds$ | async)?.length }}</h3>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="item-card wide">
+    <mat-card-title>Últimas Transacciones</mat-card-title>
+
+    <mat-card-content>
+      <mat-list>
+        <mat-list-item *ngFor="let tx of (transactions$ | async)?.slice(-5)">
+          <div class="tx-row">
+            <span>
+              {{ tx.type === 'SUBSCRIPTION' ? 'Suscripción' : 'Cancelación' }}
+              al fondo #{{ tx.fundId }}
+            </span>
+
+            <span class="amount">
+              {{ tx.amount | currency:'COP' }}
+            </span>
+          </div>
+        </mat-list-item>
+      </mat-list>
+
+      <p *ngIf="(transactions$ | async)?.length === 0">
+        No hay transacciones registradas aún.
+      </p>
+    </mat-card-content>
+  </mat-card>
+
+</div>
